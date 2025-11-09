@@ -1,0 +1,19 @@
+npx hardhat clean
+cd into blockchain and run (keep running): npx hardhat node
+Run scripts one by one with: npx hardhat run scripts/<script_name>.js --network localhost
+All scripts:
+npx hardhat run scripts/01_deploy.js --network localhost
+npx hardhat run scripts/02_deploy_all.js --network localhost
+npx hardhat run scripts/03_deploy_exporter.js --network localhost
+npx hardhat run scripts/04_deploy_preprocessing.js --network localhost
+npx hardhat run scripts/05_deploy_forecast.js --network localhost
+npx hardhat run scripts/06_deploy_booking.js --network localhost
+npx hardhat run scripts/07_deploy_allocation.js --network localhost
+Run notebooks one by one from 00 till 08 (excluding 00_blockchain_demo)
+
+
+npx hardhat clean      # optional, only if you've modified Solidity or debugging ABI issues
+npx hardhat compile     # always before deploying
+npx hardhat node        # start blockchain
+npx hardhat run scripts/deploy_registry.js --network localhost
+python bootstrap_system.py

@@ -1,0 +1,5 @@
+depot_id,container_type,available_teu,storage_cost_per_teu_cents
+D1,20GP,90,308
+D2,40HC,50,687
+D3,20GP,53,632
+D4,20GP,32,384

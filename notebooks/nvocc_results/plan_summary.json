@@ -1,0 +1,56 @@
+{
+  "allocations": [
+    {
+      "depot": "D3",
+      "port": "CHENNAI",
+      "teu": 22.12
+    },
+    {
+      "depot": "D4",
+      "port": "CHENNAI",
+      "teu": 32.0
+    }
+  ],
+  "bookings": [
+    {
+      "port": "CHENNAI",
+      "booked_teu": 0.0,
+      "shortage_teu": 0.0
+    },
+    {
+      "port": "MUNDRA",
+      "booked_teu": 0.0,
+      "shortage_teu": 0.0
+    },
+    {
+      "port": "NHAVA_SHEVA",
+      "booked_teu": 0.0,
+      "shortage_teu": 0.0
+    }
+  ],
+  "idle": [
+    {
+      "depot": "D1",
+      "idle_teu": 90.0
+    },
+    {
+      "depot": "D2",
+      "idle_teu": 50.0
+    },
+    {
+      "depot": "D3",
+      "idle_teu": 30.88
+    },
+    {
+      "depot": "D4",
+      "idle_teu": 0.0
+    }
+  ],
+  "cost_breakdown": {
+    "reposition_cost": 4361.551600000001,
+    "booking_cost": 0.0,
+    "shortage_cost": 0.0,
+    "idle_cost": 17088.0,
+    "total_cost": 21449.5516
+  }
+}
