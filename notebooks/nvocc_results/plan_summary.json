@@ -3,7 +3,7 @@
     {
       "depot": "D3",
       "port": "CHENNAI",
-      "teu": 22.12
+      "teu": 21.58
     },
     {
       "depot": "D4",
@@ -39,7 +39,7 @@
     },
     {
       "depot": "D3",
-      "idle_teu": 30.88
+      "idle_teu": 31.42
     },
     {
       "depot": "D4",
@@ -47,10 +47,10 @@
     }
   ],
   "cost_breakdown": {
-    "reposition_cost": 4361.551600000001,
+    "reposition_cost": 4304.6194,
     "booking_cost": 0.0,
     "shortage_cost": 0.0,
-    "idle_cost": 17088.0,
-    "total_cost": 21449.5516
+    "idle_cost": 17142.0,
+    "total_cost": 21446.6194
   }
 }

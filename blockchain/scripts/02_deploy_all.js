@@ -4,30 +4,39 @@ const path = require("path");
 require("dotenv").config();
 
 async function main() {
-  console.log("Deployer:", (await hre.ethers.getSigners())[0].address);
+  const deployer = (await hre.ethers.getSigners())[0];
+  console.log("🚀 Deployer:", deployer.address);
+
   const REGISTRY_ADDR = process.env.REGISTRY_ADDR;
+  if (!REGISTRY_ADDR) throw new Error("❌ REGISTRY_ADDR not found in .env");
 
-  // --- PortRegistry ---
-  const PortRegistry = await hre.ethers.getContractFactory("PortRegistry");
-  const portRegistry = await PortRegistry.deploy(REGISTRY_ADDR);
-  await portRegistry.waitForDeployment();
-  console.log("PortRegistry:", await portRegistry.getAddress());
+  // Helper: deploy + log + update .env
+  async function deployAndLog(name, savename, ...args) {
+    const Factory = await hre.ethers.getContractFactory(name);
+    console.log(`\n📦 Deploying ${name}...`);
 
-  // --- DepotRegistry ---
-  const DepotRegistry = await hre.ethers.getContractFactory("DepotRegistry");
-  const depotRegistry = await DepotRegistry.deploy(REGISTRY_ADDR);
-  await depotRegistry.waitForDeployment();
-  console.log("DepotRegistry:", await depotRegistry.getAddress());
+    const contract = await Factory.deploy(...args);
+    await contract.waitForDeployment();
+    const address = await contract.getAddress();
 
-  // --- ContainerRegistry ---
-  const ContainerRegistry = await hre.ethers.getContractFactory(
-    "ContainerRegistry"
-  );
-  const containerRegistry = await ContainerRegistry.deploy(REGISTRY_ADDR);
-  await containerRegistry.waitForDeployment();
-  console.log("ContainerRegistry:", await containerRegistry.getAddress());
+    // ✅ safer transaction + receipt fetching
+    const txHash = contract.deploymentTransaction().hash;
+    const receipt = await hre.ethers.provider.getTransactionReceipt(txHash);
 
-  // --- Append to .env ---
+    const gasUsed = receipt.gasUsed ?? 0n;
+    const gasPrice = receipt.effectiveGasPrice ?? receipt.gasPrice ?? 0n;
+    const totalCost = BigInt(gasUsed) * BigInt(gasPrice);
+    const formattedCost = hre.ethers.formatEther(totalCost);
+
+    console.log(`✅ ${name} deployed at: ${address}`);
+    console.log(`🔗 Tx hash: ${txHash}`);
+    console.log(`⛽ Gas used: ${gasUsed.toString()}`);
+    console.log(`💰 Deployment cost: ${formattedCost} ETH`);
+
+    updateEnv(`${savename.toUpperCase()}_ADDR`, address);
+  }
+
+  // Helper: update .env
   function updateEnv(key, value) {
     const envPath = path.resolve(__dirname, "../.env");
     let content = "";
@@ -43,15 +52,18 @@ async function main() {
       content = `${key}=${value}`;
     }
     fs.writeFileSync(envPath, content);
-    console.log(`✅ Updated ${key} in .env`);
+    console.log(`📝 Updated ${key} in .env`);
   }
 
-  updateEnv("PORT_REGISTRY_ADDR", await portRegistry.getAddress());
-  updateEnv("DEPOT_REGISTRY_ADDR", await depotRegistry.getAddress());
-  updateEnv("CONTAINER_REGISTRY_ADDR", await containerRegistry.getAddress());
+  // --- Deploy sequence ---
+  await deployAndLog("PortRegistry", "PORT_REGISTRY", REGISTRY_ADDR);
+  await deployAndLog("DepotRegistry", "DEPOT_REGISTRY", REGISTRY_ADDR);
+  await deployAndLog("ContainerRegistry", "CONTAINER_REGISTRY", REGISTRY_ADDR);
+
+  console.log("\n🎯 All contracts deployed successfully!");
 }
 
 main().catch((error) => {
-  console.error(error);
+  console.error("❌ Error during deployment:", error);
   process.exit(1);
 });

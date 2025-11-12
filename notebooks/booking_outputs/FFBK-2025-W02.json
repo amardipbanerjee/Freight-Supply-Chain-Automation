@@ -1,13 +1,13 @@
 {
   "proposal_id": "FFBK-2025-W02",
   "period": "2025-W02",
-  "p10": 51.79,
-  "p50": 53.56,
-  "p90": 55.42,
+  "p10": 52.33,
+  "p50": 53.34,
+  "p90": 54.15,
   "alpha": 0.3,
-  "booking_teu": 54.12,
+  "booking_teu": 53.58,
   "earliest_ready": "2025-01-07",
   "latest_ship": "2025-01-15",
-  "confidence_score": 0.932,
-  "created_at": "2025-11-06T17:47:19.498647Z"
+  "confidence_score": 0.966,
+  "created_at": "2025-11-12T00:36:48.853041Z"
 }
