@@ -1,3 +1,5 @@
+Author: Amardip Banerjee (Indian Institute of Technology Kharagpur)
+
 npx hardhat clean
 cd into blockchain and run (keep running): npx hardhat node
 Run scripts one by one with: npx hardhat run scripts/<script_name>.js --network localhost
